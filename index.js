@@ -37,6 +37,21 @@ app.get("/posts", (req, res)=>{
   res.render("index.ejs", {posts});
 })
 
+// Create Route : POST/posts
+// part 01: serve the form / redirect to the form
+app.get("/posts/new", (req, res)=>{
+  res.render("new.ejs");
+})
+
+// part 02: from inside of the form, create a new post 
+app.post("/posts", (req, res)=>{
+  let {username, content} = req.body;
+  posts.push({username, content});
+  res.redirect("/posts");
+})
+
+
+// Listen to the Port Number
 app.listen(port, ()=>{
   console.log(`receiving @ port ${port}`)
 })
