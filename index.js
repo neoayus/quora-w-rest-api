@@ -2,6 +2,8 @@ const express = require("express");
 const path = require("path");
 const app = express() ; 
 
+const {v4 : uuidv4} = require("uuid");
+
 port = 8080 ;
 
 app.use(express.urlencoded({extended: true}));
@@ -14,17 +16,17 @@ app.use(express.static(path.join(__dirname, "public")))
 // resource 
 let posts = [
   {
-    id: "1a",
+    id: uuidv4(),
     username: "ihaveyourhoe",
     content: "instagram got yo' bitch! ", 
   },
   {
-    id: "2b",
+    id: uuidv4(),
     username: "neoayus",
     content: "hellow, i am neoayus", 
   },
   {
-    id: "3c",
+    id: uuidv4(),
     username: "thismyalt",
     content: "this is my alt account, you can call me memphis!", 
   },
@@ -49,7 +51,7 @@ app.get("/posts/new", (req, res)=>{
 // part 02: from inside of the form, create a new post 
 app.post("/posts", (req, res)=>{
   let {username, content} = req.body;
-  posts.push({username, content});
+  posts.push({username, content, id: uuidv4()});
   res.redirect("/posts");
 })
 
@@ -60,6 +62,8 @@ app.get("/posts/:id", (req, res)=>{
   // res.send(post);
   res.render("show.ejs", {post});
 })
+
+// update Route : PATCH /posts/:id  (to update specific post)
 
 // Listen to the Port Number
 app.listen(port, ()=>{
