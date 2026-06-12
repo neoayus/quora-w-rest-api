@@ -14,14 +14,17 @@ app.use(express.static(path.join(__dirname, "public")))
 // resource 
 let posts = [
   {
+    id: "1a",
     username: "ihaveyourhoe",
     content: "instagram got yo' bitch! ", 
   },
   {
+    id: "2b",
     username: "neoayus",
     content: "hellow, i am neoayus", 
   },
   {
+    id: "3c",
     username: "thismyalt",
     content: "this is my alt account, you can call me memphis!", 
   },
@@ -50,6 +53,13 @@ app.post("/posts", (req, res)=>{
   res.redirect("/posts");
 })
 
+// Get Route : GET/post:id
+app.get("/posts/:id", (req, res)=>{
+  let {id} = req.params;
+  let post = posts.find((p)=> id === p.id);
+  // res.send(post);
+  res.render("show.ejs", {post});
+})
 
 // Listen to the Port Number
 app.listen(port, ()=>{

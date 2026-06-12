@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> POST :<%= post.id %></title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <b>post id:<%= post.id %></b>
+    <div class="post">
+      <h3 class="user">@<%= post.username %></h3>
+      <h4 class="password"><%= post.content %></h4>
+    </div>
+    <button onClick="location.href='http://localhost:8080/posts/'">
+      Go Back!
+    </button>
+  </body>
+</html>

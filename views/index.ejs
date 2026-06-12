@@ -12,9 +12,20 @@
     <div class="post">
       <h3 class="user"> @<%= post.username %> </h3>
       <h4 class="password"> <%= post.content %> </h4>
+      <a href="http://localhost:8080/posts/<%= post.id %>/"> <i> ...see details! </i></a>
     </div>
   <% } %>
   
   <button onclick="location.href='http://localhost:8080/posts/new/'"> Create New Post !</button>
+  
+  <br>
+  <br>
+  <hr>
+  <br>
+
+  <form action=""> 
+    <input name="id" type="text" placeholder="Enter post id: ">
+    <button> Search! </button>
+  </form>
 </body>
 </html>
