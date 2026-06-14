@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Post! </title>
+</head>
+<body>
+  <h2> Editing the post with id : <%= post.id %> </h2>
+
+  <form action=""> 
+    <label for="user">
+      <b> Username :  </b>
+      <input type="text" name="user" value="<%= post.username %>"> 
+    </label>
+
+    <br>
+    <br>
+
+    <label for="content"></label>
+      <b> Content :  </b>
+      <textarea name="content"> <%= post.content %> </textarea>
+    </label>
+
+    <br>
+    <br>
+
+    <button> Update! </button>
+
+  </form>
+
+  <button onclick="location.href='http://localhost:8080/posts/'"> Back </button>
+
+</body>
+</html>

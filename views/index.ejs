@@ -8,10 +8,14 @@
 </head>
 <body>
   <h1>Quora Posts</h1>  
+
   <% for (post of posts){ %>
     <div class="post">
       <h3 class="user"> @<%= post.username %> </h3>
       <h4 class="password"> <%= post.content %> </h4>
+      <a href="http://localhost:8080/posts/<%= post.id %>/edit/"> <b><i> edit! </i></b></a>
+      <br>
+      <br>
       <a href="http://localhost:8080/posts/<%= post.id %>/"> <i> ...see details! </i></a>
     </div>
   <% } %>

@@ -16,7 +16,7 @@ app.use(express.static(path.join(__dirname, "public")))
 // resource 
 let posts = [
   {
-    id: uuidv4(),
+    id: "1a",
     username: "ihaveyourhoe",
     content: "instagram got yo' bitch! ", 
   },
@@ -38,7 +38,6 @@ app.get("/", (req, res)=>{
 
 // Index Route : GET/posts
 app.get("/posts", (req, res)=>{
-  // res.send({posts});
   res.render("index.ejs", {posts});
 })
 
@@ -59,11 +58,28 @@ app.post("/posts", (req, res)=>{
 app.get("/posts/:id", (req, res)=>{
   let {id} = req.params;
   let post = posts.find((p)=> id === p.id);
-  // res.send(post);
   res.render("show.ejs", {post});
 })
 
+// Edit Route : GET/post:id/edit
+app.get("/posts/:id/edit", (req, res)=>{
+  let { id } = req.params; 
+  let post = posts.find((p)=> id === p.id);
+  res.render("edit.ejs", {post});
+})
+
 // update Route : PATCH /posts/:id  (to update specific post)
+app.patch("/posts/:id", (req, res)=>{
+  let {id} = req.params;
+
+  let post = posts.find((p)=> id === p.id);
+
+  let newContent = req.body.content ;
+  post.content = newContent;
+  console.log(post);
+
+  res.send("patch req. working properly!");
+})
 
 // Listen to the Port Number
 app.listen(port, ()=>{
