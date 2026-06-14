@@ -84,6 +84,14 @@ app.patch("/posts/:id", (req, res)=>{
   res.redirect("/posts");
 })
 
+// Delete Route : DELETE /posts/:id (to delete a specific post)
+app.delete("/posts/:id", (req, res)=>{
+  let {id} = req.params;
+  posts = posts.filter((p)=> id !== p.id);
+  res.redirect("/posts");
+  console.log("delete route hit");
+})
+
 // Listen to the Port Number
 app.listen(port, ()=>{
   console.log(`receiving @ port ${port}`)

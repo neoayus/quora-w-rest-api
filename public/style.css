@@ -9,3 +9,11 @@ h1{
 .user{
   font-style: italic;
 }
+
+.btn-delete{
+  color: black ; 
+  background-color: rgb(255, 78, 78) ;;
+  border : 0 solid ; 
+  border-radius: 12px;
+  padding: 6px; 
+}
