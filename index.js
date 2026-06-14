@@ -13,6 +13,10 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(path.join(__dirname, "public")))
 
+// method-override for PATCH Req.
+const methodOverride = require("method-override");
+app.use(methodOverride('_method'));
+
 // resource 
 let posts = [
   {
@@ -76,9 +80,8 @@ app.patch("/posts/:id", (req, res)=>{
 
   let newContent = req.body.content ;
   post.content = newContent;
-  console.log(post);
-
-  res.send("patch req. working properly!");
+  
+  res.redirect("/posts");
 })
 
 // Listen to the Port Number
